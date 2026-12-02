@@ -61,7 +61,11 @@ export function extractTokenFromScanInput(rawInput) {
 }
 
 export function buildQrUrl(token, origin = typeof window !== 'undefined' ? window.location.origin : '') {
-  const base = origin ? `${origin}/` : '/';
+  const basePath = typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+    ? import.meta.env.BASE_URL
+    : '/';
+  const normalizedBasePath = basePath.endsWith('/') ? basePath : `${basePath}/`;
+  const base = origin ? `${origin}${normalizedBasePath}` : normalizedBasePath;
   return `${base}?qr=${encodeURIComponent(token)}`;
 }
 

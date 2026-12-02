@@ -28,3 +28,9 @@ Mobile-friendly React (Vite + Tailwind CSS) + Firebase Firestore web application
 2. Download sample templates or upload your **Candidates CSV** (`Team_ID, Team_Name, Member_1, Member_2`) and **Questions CSV** (`QR_Number, Difficulty, Question_Text, Option_A, Option_B, Option_C, Option_D, Correct_Answer`).
 3. Click **Initialize / Regenerate Tokens** (if starting fresh in Firestore) and **Print 50 QR Sheet** (`?qr=TOKEN`).
 4. Monitor **Live Board** during the event and click **Export Top 20 CSV** at the end of Round 1.
+
+## GitHub Pages Deployment (`github.io`)
+This repository includes `.github/workflows/deploy.yml` configured for **GitHub Pages** (`https://brundag22.github.io/campus-hunt/`):
+1. In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+2. *(Optional for live multi-device Firestore)* Under **Settings → Secrets and variables → Actions**, add repository secrets for `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, and `VITE_FIREBASE_APP_ID`.
+3. Every push to `main` automatically builds and publishes the app to `https://brundag22.github.io/campus-hunt/`.
