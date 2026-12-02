@@ -308,7 +308,7 @@ export async function importQuestionsToStore(questionsByQr) {
     const qrs = readLocalQrs();
     const updated = qrs.map((q) => {
       if (questionsByQr[q.qr_id]) {
-        return { ...q, questions: questionsByQr[q.qr_id] };
+        return { ...q, questions: questionsByQr[q.qr_id].slice(0, 3) };
       }
       return q;
     });
@@ -324,7 +324,8 @@ export async function importQuestionsToStore(questionsByQr) {
   const batch = writeBatch(db);
   defaults.forEach((def) => {
     const current = existingMap.get(def.qr_id) || def;
-    const nextQuestions = questionsByQr[def.qr_id] || current.questions || def.questions;
+    const rawQuestions = questionsByQr[def.qr_id] || current.questions || def.questions;
+    const nextQuestions = rawQuestions.slice(0, 3);
     batch.set(doc(db, 'qr_codes', def.qr_id), {
       ...def,
       ...current,

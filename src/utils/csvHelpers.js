@@ -155,10 +155,24 @@ export async function parseQuestionsCsv(fileOrText) {
   const questionsByQr = {};
   for (const [qrId, qList] of byQr.entries()) {
     const sorted = [...qList].sort((a, b) => a.order - b.order);
-    if (sorted.length !== 3) {
+    let selected = sorted;
+    if (sorted.length > 3) {
+      // Enforce strictly 3 questions per QR: prefer 1 Easy, 1 Medium, 1 Hard
+      const picked = [];
+      for (const diff of ['Easy', 'Medium', 'Hard']) {
+        const match = sorted.find((q) => q.difficulty === diff && !picked.includes(q));
+        if (match) picked.push(match);
+      }
+      for (const q of sorted) {
+        if (picked.length >= 3) break;
+        if (!picked.includes(q)) picked.push(q);
+      }
+      selected = picked.sort((a, b) => a.order - b.order);
+      warnings.push(`${qrId}: Had ${sorted.length} rows; capped at 3 questions total.`);
+    } else if (sorted.length < 3) {
       warnings.push(`${qrId}: Has ${sorted.length} question(s) instead of 3.`);
     }
-    questionsByQr[qrId] = sorted.map(({ order, ...rest }) => rest);
+    questionsByQr[qrId] = selected.map(({ order, ...rest }) => rest);
   }
 
   if (totalQuestions === 0 && errors.length === 0) {

@@ -7,6 +7,9 @@ export default function TeamSelector({
   onSelectTeam,
   onClearTeam,
   onGoToOrganizer,
+  hideOrganizerButton = false,
+  disableSwitch = false,
+  promptText = 'Choose your registered Team ID from the CSV list to start scanning QR codes.',
 }) {
   const [query, setQuery] = useState('');
 
@@ -72,15 +75,17 @@ export default function TeamSelector({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onClearTeam}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700 transition"
-              title="Switch Team"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Switch
-            </button>
+            {!disableSwitch && (
+              <button
+                type="button"
+                onClick={onClearTeam}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700 transition"
+                title="Switch Team"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                Switch
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -97,7 +102,7 @@ export default function TeamSelector({
           <div>
             <h2 className="text-base font-bold text-white">Select Your Team (No Login Required)</h2>
             <p className="text-xs text-slate-400">
-              Choose your registered Team ID from the CSV list to start scanning QR codes.
+              {promptText}
             </p>
           </div>
         </div>
@@ -110,17 +115,21 @@ export default function TeamSelector({
             <div>
               <p className="font-semibold">No teams loaded yet</p>
               <p className="text-xs text-amber-200/80 mt-0.5">
-                Ask an organizer to upload the Candidates CSV in the Organizer tab.
+                {hideOrganizerButton
+                  ? 'Please wait for the event coordinator to upload the registered teams list.'
+                  : 'Ask an organizer to upload the Candidates CSV in the Organizer tab.'}
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onGoToOrganizer}
-            className="shrink-0 rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400 transition"
-          >
-            Open Organizer Setup
-          </button>
+          {!hideOrganizerButton && (
+            <button
+              type="button"
+              onClick={onGoToOrganizer}
+              className="shrink-0 rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400 transition"
+            >
+              Open Organizer Setup
+            </button>
+          )}
         </div>
       ) : (
         <>

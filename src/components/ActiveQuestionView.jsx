@@ -15,6 +15,7 @@ export default function ActiveQuestionView({
   isSubmitting,
   onSubmitAnswers,
   onBackToScanner,
+  qrPlayerOnly = false,
 }) {
   const [answers, setAnswers] = useState(['', '', '']);
   const [remainingMs, setRemainingMs] = useState(() =>
@@ -136,18 +137,25 @@ export default function ActiveQuestionView({
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={onBackToScanner}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3 px-4 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition"
-        >
-          Scan Next QR Code <ArrowRight className="h-4 w-4" />
-        </button>
+        <div className="space-y-2">
+          {qrPlayerOnly && (
+            <p className="text-center text-xs text-slate-400">
+              Answers recorded! Scan the next physical campus QR code with your phone camera, or tap below.
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={onBackToScanner}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3 px-4 text-sm font-bold text-slate-950 hover:bg-emerald-400 transition"
+          >
+            Scan Next QR Code <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
       </div>
     );
   }
 
-  const questions = qr.questions || [];
+  const questions = (qr.questions || []).slice(0, 3);
   const isUrgent = remainingMs <= 20000;
 
   const setAnswerAt = (index, value) => {
@@ -230,7 +238,7 @@ export default function ActiveQuestionView({
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Question {idx + 1}
+                  Question {idx + 1} of {questions.length}
                 </span>
                 <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${badgeColor}`}>
                   {q.difficulty} • +{q.points} pts
