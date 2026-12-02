@@ -3,6 +3,16 @@ import { getFirestore } from 'firebase/firestore';
 
 const STORAGE_KEY = 'campus_hunt_firebase_config_v1';
 
+// Public Firebase Web App config for Campus Hunt Round 1 (security enforced by Firestore Rules)
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyDFUMLSUA01fIO4essqHYqNseubntM4G3M',
+  authDomain: 'campus-hunt-5d267.firebaseapp.com',
+  projectId: 'campus-hunt-5d267',
+  storageBucket: 'campus-hunt-5d267.firebasestorage.app',
+  messagingSenderId: '1010213080798',
+  appId: '1:1010213080798:web:eba3c59966ebc94f727c4f',
+};
+
 export function getEnvFirebaseConfig() {
   const cfg = {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY || '',
@@ -38,7 +48,7 @@ export function saveRuntimeFirebaseConfig(config) {
 }
 
 export function getActiveFirebaseConfig() {
-  return getEnvFirebaseConfig() || getSavedFirebaseConfig();
+  return getEnvFirebaseConfig() || getSavedFirebaseConfig() || DEFAULT_FIREBASE_CONFIG;
 }
 
 let cachedDb = null;
