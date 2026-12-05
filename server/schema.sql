@@ -76,8 +76,8 @@ CREATE TABLE IF NOT EXISTS questions (
 -- --------------------------------------------------------
 CREATE TABLE IF NOT EXISTS scan_activity (
   id INT NOT NULL AUTO_INCREMENT,
-  qr_id VARCHAR(20) NOT NULL,
-  team_id VARCHAR(50) NOT NULL,
+  qr_id VARCHAR(20) DEFAULT NULL,
+  team_id VARCHAR(50) DEFAULT NULL,
   token VARCHAR(100) NOT NULL,
   scanned_at BIGINT NOT NULL,
   result ENUM(

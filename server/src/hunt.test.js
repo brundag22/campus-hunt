@@ -154,8 +154,10 @@ describe('Campus Hunt API', () => {
 
     it('rejects empty input', async () => {
       const res = await request(app).post('/api/scan').send({ teamId: 'T01', rawInput: '' });
+      // Zod validation catches empty rawInput before the service layer.
+      expect(res.status).toBe(400);
       expect(res.body.ok).toBe(false);
-      expect(res.body.code).toBe('EMPTY_INPUT');
+      expect(res.body.code).toBe('VALIDATION_ERROR');
     });
 
     it('rejects scan by unknown team', async () => {
