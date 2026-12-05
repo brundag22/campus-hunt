@@ -245,17 +245,17 @@ export default function App() {
                 {!isQrPlayerMode && (
                   <span
                     className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                      syncMode === 'firestore'
+                      syncMode === 'api'
                         ? 'bg-emerald-500/15 text-emerald-300'
                         : 'bg-amber-500/15 text-amber-300'
                     }`}
                   >
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${
-                        syncMode === 'firestore' ? 'bg-emerald-400' : 'bg-amber-400'
+                        syncMode === 'api' ? 'bg-emerald-400' : 'bg-amber-400'
                       }`}
                     />
-                    {syncMode === 'firestore' ? 'Firestore Live' : 'Local Demo'}
+                    {syncMode === 'api' ? 'API Live' : 'Demo Mode'}
                   </span>
                 )}
               </div>
@@ -307,7 +307,7 @@ export default function App() {
         {listenerError && (
           <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs text-rose-200 flex items-center gap-2 no-print">
             <AlertCircle className="h-4 w-4 text-rose-400 shrink-0" />
-            <span>Firestore Error: {listenerError}</span>
+            <span>API Error: {listenerError}</span>
           </div>
         )}
 
