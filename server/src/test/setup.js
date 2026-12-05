@@ -28,26 +28,29 @@ export async function setupTestDatabase() {
   // The pool is already connected to TEST_DB, so we skip CREATE DATABASE / USE.
   const schemaPath = path.resolve(process.cwd(), 'schema.sql');
   const sql = fs.readFileSync(schemaPath, 'utf8');
-  // eslint-disable-next-line no-console
-  console.log(`[setup] schema.sql length: ${sql.length}, starts with: ${JSON.stringify(sql.slice(0, 80))}`);
+  // Strip single-line SQL comments (-- ...) so statements don't start with '--'.
+  const sqlWithoutComments = sql
+    .split('\n')
+    .map((line) => {
+      const commentIdx = line.indexOf('--');
+      if (commentIdx === -1) return line;
+      // Don't strip '--' inside a string (rare in DDL); simple approach is fine here.
+      return line.slice(0, commentIdx);
+    })
+    .join('\n');
   const conn = await testPool.getConnection();
   try {
-    const statements = sql
+    const statements = sqlWithoutComments
       .split(';')
       .map((s) => s.trim())
       .filter(
         (s) =>
           s.length > 0 &&
-          !s.startsWith('--') &&
           !s.startsWith('CREATE DATABASE') &&
           !s.startsWith('USE '),
       );
     // eslint-disable-next-line no-console
     console.log(`[setup] Executing ${statements.length} schema statements against \`${TEST_DB}\``);
-    statements.forEach((s, i) => {
-      // eslint-disable-next-line no-console
-      console.log(`[setup] stmt[${i}]: ${JSON.stringify(s.slice(0, 100))}`);
-    });
     for (const stmt of statements) {
       try {
         await conn.query(stmt);

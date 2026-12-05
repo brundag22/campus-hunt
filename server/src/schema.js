@@ -17,6 +17,16 @@ export async function initializeSchema() {
 
   let sql = fs.readFileSync(SCHEMA_PATH, 'utf8');
 
+  // Strip single-line SQL comments so statements don't start with '--'.
+  sql = sql
+    .split('\n')
+    .map((line) => {
+      const commentIdx = line.indexOf('--');
+      if (commentIdx === -1) return line;
+      return line.slice(0, commentIdx);
+    })
+    .join('\n');
+
   // The pool is already connected to the target database (ensureDatabase ran first),
   // so skip CREATE DATABASE / USE statements.
   const statements = sql
@@ -25,7 +35,6 @@ export async function initializeSchema() {
     .filter(
       (s) =>
         s.length > 0 &&
-        !s.startsWith('--') &&
         !s.startsWith('CREATE DATABASE') &&
         !s.startsWith('USE '),
     );
